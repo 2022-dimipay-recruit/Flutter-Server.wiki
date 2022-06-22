@@ -19,3 +19,41 @@ https://dprc.tilto.kr/
 이하의 모든 명세에서는, 절대 경로를 도메인 생략 후 서술합니다.
 
 예로, `https://dprc.tilto.kr/v1/user/login`의 명세라면 `/v1/user/login`과 같이 표시합니다.
+
+# API 요청 테스트
+이 서버에서는, 서버의 연결을 확인하기 위한 GET과 POST메소드에 매칭되는 ReturnRouter를 갖고 있습니다.
+아래의 형식에 맞춰, 요청을 보내보세요!
+
+---
+
+### GET `/return`
+```
+GET https://dprc.tilto.kr/return?testquery=test
+```
+query : 
+```
+자유 (타입도 자유!) - 아무값이나 보내세요. 다 받아줍니다.
+```
+response :
+```
+알 수 없음 (타입도?) - 요청이 제대로 들어왔다면, 보낸 값을 그대로 돌려줍니다.
+```
+
+---
+
+### POST `/return`
+```
+POST https://dprc.tilto.kr/return
+body: {
+ testquery: test
+}
+```
+body :
+```
+자유 (타입도 자유!) - 아무값이나 보내세요. 다 받아줍니다.
+```
+response :
+```
+알 수 없음 (타입도?) - 요청이 제대로 들어왔다면, 보낸 값을 그대로 돌려줍니다.
+```
+---
