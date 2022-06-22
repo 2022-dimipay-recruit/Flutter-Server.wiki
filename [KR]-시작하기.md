@@ -20,7 +20,7 @@ https://dprc.tilto.kr/
 
 예로, `https://dprc.tilto.kr/v1/user/login`의 명세라면 `/v1/user/login`과 같이 표시합니다.
 
-# API 요청 테스트
+## API 요청 테스트
 이 서버에서는, 서버의 연결을 확인하기 위한 GET과 POST메소드에 매칭되는 ReturnRouter를 갖고 있습니다.
 아래의 형식에 맞춰, 요청을 보내보세요!
 
