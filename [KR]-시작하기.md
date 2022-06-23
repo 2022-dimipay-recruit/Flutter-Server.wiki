@@ -174,9 +174,9 @@ error:
 request:
 - query (?page[index]=0&page[size]=100&page[order]=desc와 같은 형태로 요청)
     - page
-        - index?: string (/^[1-9][0-9]+$|^[0-9]$/)
-        - size?: string (/^[1-9][0-9]+$|^[0-9]$/)
-        - order?: 'desc' | 'asc'
+        - index?: string (/^[1-9][0-9]+$|^[0-9]$/, 기본 0)
+        - size?: string (/^[1-9][0-9]+$|^[0-9]$/, 기본 100)
+        - order?: 'desc' | 'asc' (기본 asc)
 
 response:
 ```typescript
