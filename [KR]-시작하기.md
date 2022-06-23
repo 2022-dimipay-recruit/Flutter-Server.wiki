@@ -184,7 +184,7 @@ error:
 ### GET `/users`
 
 request:
-- query (?page[index]&page[size]&page[order]과 같은 형식으로 요청)
+- query (?page[index]&=0page[size]=100&page[order]=desc와 같은 형식으로 요청)
     - page
         - index: string (/^[1-9][0-9]+$|^[0-9]$/)
         - size: string (/^[1-9][0-9]+$|^[0-9]$/)
