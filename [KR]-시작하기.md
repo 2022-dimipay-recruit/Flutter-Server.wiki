@@ -20,7 +20,7 @@ https://dprc.tilto.kr/
 
 예로, `https://dprc.tilto.kr/v1/user/login`의 명세라면 `/v1/user/login`과 같이 표시합니다.
 
-또한, 실사용하는 라우터에 한해서는 JSEND 표준을 준수하며, 응답 타입은 대체로 다음과 같습니다.
+또한, 실사용하는 라우터에 한해서는 [JSEND 표준](https://github.com/omniti-labs/jsend)을 준수하며, 응답 타입은 대체로 다음과 같습니다.
 
 성공시:
 ```typescript
