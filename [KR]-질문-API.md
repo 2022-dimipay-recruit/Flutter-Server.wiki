@@ -3,7 +3,7 @@
 
 ---
 
-### POST `/post/public`
+### POST `/posts/public`
 request:
 - body
   - title: string (/^.{1,50}$/)
@@ -29,7 +29,7 @@ error:
 ---
 
 
-### GET `/post/public`
+### GET `/posts/public`
 request:
 - query (?page[index]=0&page[size]=100&page[order]=desc와 같은 형태로 요청)
     - page
@@ -68,7 +68,7 @@ response:
 ---
 
 
-### POST `/post/userId/:id`
+### POST `/posts/userId/:id`
 - params
     - id: (UUID, 유저)
 request:
@@ -96,7 +96,7 @@ error:
 ---
 
 
-### GET `/post/userId/:id`
+### GET `/posts/userId/:id`
 request:
 - params
     - id: (UUID, 유저)
@@ -150,7 +150,7 @@ error:
 ---
 
 
-### PATCH `/post/:id`
+### PATCH `/posts/:id`
 request:
 - params
     - id: (UUID, 글(질문))
@@ -181,7 +181,7 @@ error:
   - Invalid authorization header type
 ---
 
-### GET `/post/:id`
+### GET `/posts/:id`
 request:
 - params
     - id: (UUID, 글(질문))
@@ -231,7 +231,7 @@ error:
 ---
 
 
-### DELETE `/post/:id`
+### DELETE `/posts/:id`
 request:
 - params
     - id: (UUID, 글(질문))
@@ -255,7 +255,7 @@ error:
 ---
 
 
-### POST `/post/:id/love`
+### POST `/posts/:id/love`
 request:
 - params
     - id: (UUID, 글(질문))
@@ -280,7 +280,7 @@ error:
 ---
 
 
-### DELETE `/post/:id/love`
+### DELETE `/posts/:id/love`
 request:
 - params
     - id: (UUID, 글(질문))
@@ -302,7 +302,7 @@ error:
 ---
 
 
-### POST `/post/:id/bookmark`
+### POST `/posts/:id/bookmark`
 request:
 - params
     - id: (UUID, 글(질문))
@@ -327,7 +327,7 @@ error:
 
 
 
-### DELETE `/post/:id/bookmark`
+### DELETE `/posts/:id/bookmark`
 request:
 - params
     - id: (UUID, 글(질문))
