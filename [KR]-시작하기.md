@@ -84,12 +84,9 @@ response :
 
 ### POST `/auth/login`
 request:
-- body
-	- kakaoUid: string (카카오톡 유저 id)
-
-  (또는)
-- body
-	- googleUid: string (구글 유저 아이디)
+- body (googleUid나 kakaoUid 둘중 하나는 있어야 함)
+	- googleUid?: string (/^[a-zA-Z0-9]+$/)
+	- kakaoUid?: string (/^kakao:[0-9]+$/)
 
 response :
 ```typescript
@@ -148,23 +145,14 @@ response:
 
 ### POST `/users`
 request:
-- body
+- body (googleUid나 kakaoUid 둘중 하나는 있어야 함)
 	- link: string (/^[a-z0-9]{6,16}$/)
 	- nickname: string (/^.{3,20}$/)
 	- email: string
 	- profileImage: string
 	- description: string
-	- googleUid: string (/^[a-zA-Z0-9]+$/)
-  
-  (또는)
-
-- body
-	- link: string (/^[a-z0-9]{6,16}$/)
-	- nickname: string (/^.{3,20}$/)
-	- email: string
-	- profileImage: string
-	- description: string
-	- kakaoUid: string (/^kakao:[0-9]+$/)
+	- googleUid?: string (/^[a-zA-Z0-9]+$/)
+	- kakaoUid?: string (/^kakao:[0-9]+$/)
 
 response:
 ```typescript
@@ -184,11 +172,11 @@ error:
 ### GET `/users`
 
 request:
-- query (?page[index]&=0page[size]=100&page[order]=desc와 같은 형식으로 요청)
+- query
     - page
-        - index: string (/^[1-9][0-9]+$|^[0-9]$/)
-        - size: string (/^[1-9][0-9]+$|^[0-9]$/)
-        - order: 'desc' | 'asc'
+        - index?: string (/^[1-9][0-9]+$|^[0-9]$/)
+        - size?: string (/^[1-9][0-9]+$|^[0-9]$/)
+        - order?: 'desc' | 'asc'
 
 response:
 ```typescript
