@@ -212,14 +212,14 @@ response:
   status: 'success',
   (변경된 요소 + id, link, googleUid, kakaoUid 응답)
   data: {
-    id?: string (UUID),
-    link?: string (/^[a-z0-9]{6,16}$/),
+    id: string (UUID),
+    link: string (/^[a-z0-9]{6,16}$/),
     nickname?: string (/^.{3,20}$/),
     email?: string,
     profileImage?: string,
     description?: string,
-    googleUid?: string (/^[a-zA-Z0-9]+$/),
-    kakaoUid?: string (/^kakao:[0-9]+$/)
+    googleUid: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid: string (/^kakao:[0-9]+$/)
   }
 }
 ```
@@ -278,14 +278,14 @@ response:
   status: 'success',
   (변경된 요소 + id, link, googleUid, kakaoUid 응답)
   data: {
-    id?: string (UUID),
-    link?: string (/^[a-z0-9]{6,16}$/),
+    id: string (UUID),
+    link: string (/^[a-z0-9]{6,16}$/),
     nickname?: string (/^.{3,20}$/),
     email?: string,
     profileImage?: string,
     description?: string,
-    googleUid?: string (/^[a-zA-Z0-9]+$/),
-    kakaoUid?: string (/^kakao:[0-9]+$/)
+    googleUid: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid: string (/^kakao:[0-9]+$/)
   }
 }
 ```
@@ -344,14 +344,14 @@ response:
   status: 'success',
   (변경된 요소 + id, link, googleUid, kakaoUid 응답)
   data: {
-    id?: string (UUID),
-    link?: string (/^[a-z0-9]{6,16}$/),
+    id: string (UUID),
+    link: string (/^[a-z0-9]{6,16}$/),
     nickname?: string (/^.{3,20}$/),
     email?: string,
     profileImage?: string,
     description?: string,
-    googleUid?: string (/^[a-zA-Z0-9]+$/),
-    kakaoUid?: string (/^kakao:[0-9]+$/)
+    googleUid: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid: string (/^kakao:[0-9]+$/)
   }
 }
 ```
@@ -410,14 +410,14 @@ response:
   status: 'success',
   (변경된 요소 + id, link, googleUid, kakaoUid 응답)
   data: {
-    id?: string (UUID),
-    link?: string (/^[a-z0-9]{6,16}$/),
+    id: string (UUID),
+    link: string (/^[a-z0-9]{6,16}$/),
     nickname?: string (/^.{3,20}$/),
     email?: string,
     profileImage?: string,
     description?: string,
-    googleUid?: string (/^[a-zA-Z0-9]+$/),
-    kakaoUid?: string (/^kakao:[0-9]+$/)
+    googleUid: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid: string (/^kakao:[0-9]+$/)
   }
 }
 ```
