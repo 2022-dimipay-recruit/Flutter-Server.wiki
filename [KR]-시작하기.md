@@ -187,7 +187,8 @@ request:
 - query
     - page
         - index: string (/^[1-9][0-9]+$|^[0-9]$/)
-        - 
+        - size: string (/^[1-9][0-9]+$|^[0-9]$/)
+        - order: 'desc' | 'asc'
 
 response:
 ```typescript
@@ -203,3 +204,4 @@ response:
     }
 }
 ```
+
