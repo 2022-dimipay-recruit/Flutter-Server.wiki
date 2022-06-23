@@ -1,4 +1,4 @@
-## 유저 API
+### 유저 API
 
 ---
 
@@ -28,6 +28,8 @@ error:
     - Invalid social information
     - Duplicated unique user information
 
+---
+
 ### GET `/users`
 
 request:
@@ -51,6 +53,8 @@ response:
     }[]
 }
 ```
+
+---
 
 ### PATCH `/users/id/:id`
 request:
@@ -93,6 +97,8 @@ error:
 - 401
 	- Unauthorized user
 
+---
+
 ### GET `/users/id/:id`
 request:
 - params
@@ -122,6 +128,8 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+
+---
 
 ### PATCH `/users/link/:link`
 request:
@@ -163,6 +171,7 @@ error:
   - Lack of user information
 - 401
 	- Unauthorized user
+---
 
 ### GET `/users/link/:link`
 request:
@@ -193,6 +202,8 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+---
+
 
 ### PATCH `/users/googleUid/:googleUid`
 request:
@@ -234,6 +245,8 @@ error:
   - Lack of user information
 - 401
 	- Unauthorized user
+---
+
 
 ### GET `/users/googleUid/:googleUid`
 request:
@@ -265,6 +278,8 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+---
+
 
 ### PATCH `/users/kakaoUid/:kakaoUid`
 request:
@@ -306,6 +321,8 @@ error:
   - Lack of user information
 - 401
 	- Unauthorized user
+---
+
 
 ### GET `/users/kakaoUid/:kakaoUid`
 request:
