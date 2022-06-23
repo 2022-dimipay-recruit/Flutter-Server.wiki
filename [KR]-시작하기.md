@@ -244,7 +244,7 @@ response:
 ```typescript
 {
   status: 'success',
-  (JWT에 의한 유저 정보가 요청하는 유저 정보와 같다면 소셜 정보와 같이 응답)
+  (JWT에 의한 유저 정보가 해당 유저 정보와 같다면 소셜 정보와 같이 응답)
   data: {
     id: string (UUID),
     link: string (/^[a-z0-9]{6,16}$/),
@@ -310,7 +310,7 @@ response:
 ```typescript
 {
   status: 'success',
-  (JWT에 의한 유저 정보가 요청하는 유저 정보와 같다면 소셜 정보와 같이 응답)
+  (JWT에 의한 유저 정보가 해당 유저 정보와 같다면 소셜 정보와 같이 응답)
   data: {
     id: string (UUID),
     link: string (/^[a-z0-9]{6,16}$/),
@@ -376,7 +376,7 @@ response:
 ```typescript
 {
   status: 'success',
-  (JWT에 의한 유저 정보가 요청하는 유저 정보와 같다면 소셜 정보와 같이 응답)
+  (JWT에 의한 유저 정보가 해당 유저 정보와 같다면 소셜 정보와 같이 응답)
   data: {
     id: string (UUID),
     link: string (/^[a-z0-9]{6,16}$/),
@@ -442,7 +442,7 @@ response:
 ```typescript
 {
   status: 'success',
-  (JWT에 의한 유저 정보가 요청하는 유저 정보와 같다면 소셜 정보와 같이 응답)
+  (JWT에 의한 유저 정보가 해당 유저 정보와 같다면 소셜 정보와 같이 응답)
   data: {
     id: string (UUID),
     link: string (/^[a-z0-9]{6,16}$/),
