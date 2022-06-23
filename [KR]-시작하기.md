@@ -172,7 +172,7 @@ error:
 ### GET `/users`
 
 request:
-- query
+- query (?page[index]=0&page[size]=100&page[order]=desc와 같은 형태로 요청)
     - page
         - index?: string (/^[1-9][0-9]+$|^[0-9]$/)
         - size?: string (/^[1-9][0-9]+$|^[0-9]$/)
