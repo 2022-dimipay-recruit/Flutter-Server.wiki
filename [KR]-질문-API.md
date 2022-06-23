@@ -1,5 +1,5 @@
 
-## 질문 API
+### 질문 API
 
 ---
 
@@ -26,6 +26,8 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+---
+
 
 ### GET `/public`
 request:
@@ -63,6 +65,8 @@ response:
   }[]
 }
 ```
+---
+
 
 ### POST `/userId/:id`
 - params
@@ -89,6 +93,7 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+---
 
 
 ### GET `/userId/:id`
@@ -142,6 +147,8 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+---
+
 
 ### PATCH `/:id`
 request:
@@ -172,7 +179,7 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
-
+---
 
 ### GET `/:id`
 request:
@@ -221,6 +228,8 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+---
+
 
 ### DELETE `/:id`
 request:
@@ -243,6 +252,8 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+---
+
 
 ### POST `/:id/love`
 request:
@@ -266,6 +277,8 @@ error:
 	- Invalid authorization token
   - Invalid authorization header type
 
+---
+
 
 ### DELETE `/:id/love`
 request:
@@ -286,6 +299,8 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+---
+
 
 ### POST `/:id/bookmark`
 request:
@@ -308,6 +323,8 @@ error:
 - 400
 	- Invalid authorization token
   - Invalid authorization header type
+---
+
 
 
 ### DELETE `/:id/bookmark`
