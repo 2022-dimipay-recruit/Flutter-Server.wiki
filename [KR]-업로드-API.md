@@ -8,7 +8,7 @@
 ---
 ### POST `/uploads/image/single`
 request:
-- body (multipart/form-data 형식으로 요청)
+- body **(multipart/form-data 형식으로 요청)**
     - img: 이미지 파일 데이터 첨부
 - header
     - authorization: string (Bearer + JWT)
