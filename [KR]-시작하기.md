@@ -20,6 +20,26 @@ https://dprc.tilto.kr/
 
 예로, `https://dprc.tilto.kr/v1/user/login`의 명세라면 `/v1/user/login`과 같이 표시합니다.
 
+또한, 실사용하는 라우터에 한해서는 JSEND 표준을 준수하며, 응답 타입은 대체로 다음과 같습니다.
+
+성공시:
+```typescript
+{
+    status: 'success',
+    data: null | object | object[]
+}
+```
+
+실패시 (요청 에러):
+```typescript
+{
+    status: 'fail',
+    data: {
+        message: string
+    }
+}
+```
+
 ## API 요청 테스트
 이 서버에서는, 서버의 연결을 확인하기 위한 GET과 POST메소드에 매칭되는 ReturnRouter를 갖고 있습니다.
 아래의 형식에 맞춰, 요청을 보내보세요!
@@ -57,3 +77,129 @@ response :
 알 수 없음 (타입도?) - 요청이 제대로 들어왔다면, 보낸 값을 그대로 돌려줍니다.
 ```
 ---
+
+## 인증
+
+---
+
+### POST `/auth/login`
+request:
+- body
+	- kakaoUid: string (카카오톡 유저 id)
+
+  (또는)
+- body
+	- googleUid: string (구글 유저 아이디)
+
+response :
+```typescript
+{
+    status: 'success',
+    data: {
+        type: 'Bearer',
+        refreshToken: string (JWT),
+        accessToken: string (JWT, 7일 후 만기)
+    }
+}
+```
+
+error:
+- 400
+    - Lack of user information
+    - Invalid user information
+
+### POST `/auth/token`
+request:
+- header
+    - authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+    status: 'success',
+    data: {
+        type: 'Bearer',
+        accessToken: string (JWT, 7일 후 만기)
+    }
+}
+```
+
+error:
+- 401
+    - Invalid authorization token
+
+### POST `/auth/logout`
+request:
+- header
+    - authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+    status: 'success',
+    data: null
+}
+```
+---
+
+## 유저
+
+---
+
+### POST `/users`
+request:
+- body
+	- link: string (/^[a-z0-9]{6,16}$/)
+	- nickname: string (/^.{3,20}$/)
+	- email: string
+	- profileImage: string
+	- description: string
+	- googleUid: string (/^[a-zA-Z0-9]+$/)
+  
+  (또는)
+
+- body
+	- link: string (/^[a-z0-9]{6,16}$/)
+	- nickname: string (/^.{3,20}$/)
+	- email: string
+	- profileImage: string
+	- description: string
+	- kakaoUid: string (/^kakao:[0-9]+$/)
+
+response:
+```typescript
+{
+  status: 'success',
+  data: {
+    userId: string (UUID)
+  }
+}
+```
+
+error:
+- 400
+    - Invalid social information
+    - Duplicated unique user information
+
+### GET `/users`
+
+request:
+- query
+    - page
+        - index: string (/^[1-9][0-9]+$|^[0-9]$/)
+        - 
+
+response:
+```typescript
+{
+    status: 'success',
+    data: {
+      id: string (UUID),
+      link: string (/^[a-z0-9]{6,16}$/),
+      nickname: string (/^.{3,20}$/),
+      email: string,
+      profileImage: string,
+      description: string
+    }
+}
+```
