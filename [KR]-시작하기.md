@@ -85,8 +85,8 @@ response :
 ### POST `/auth/login`
 request:
 - body (googleUid나 kakaoUid 둘중 하나는 있어야 함)
-	- googleUid?: string (/^[a-zA-Z0-9]+$/)
-	- kakaoUid?: string (/^kakao:[0-9]+$/)
+  - googleUid?: string (/^[a-zA-Z0-9]+$/)
+  - kakaoUid?: string (/^kakao:[0-9]+$/)
 
 response :
 ```typescript
@@ -146,13 +146,13 @@ response:
 ### POST `/users`
 request:
 - body (googleUid나 kakaoUid 둘중 하나는 있어야 함)
-	- link: string (/^[a-z0-9]{6,16}$/)
-	- nickname: string (/^.{3,20}$/)
-	- email: string
-	- profileImage: string
-	- description: string
-	- googleUid?: string (/^[a-zA-Z0-9]+$/)
-	- kakaoUid?: string (/^kakao:[0-9]+$/)
+  - link: string (/^[a-z0-9]{6,16}$/)
+  - nickname: string (/^.{3,20}$/)
+  - email: string
+  - profileImage: string
+  - description: string
+  - googleUid?: string (/^[a-zA-Z0-9]+$/)
+  - kakaoUid?: string (/^kakao:[0-9]+$/)
 
 response:
 ```typescript
@@ -193,3 +193,265 @@ response:
 }
 ```
 
+### PATCH `/users/id/:id`
+request:
+- params
+  - id: string (UUID)
+- body
+  - link?: string (/^[a-z0-9]{6,16}$/)
+  - nickname?: string (/^.{3,20}$/)
+  - email?: string
+  - profileImage?: string
+  - description?: string
+- header
+	- authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+  status: 'success',
+  (변경된 요소 + id, link, googleUid, kakaoUid 응답)
+  data: {
+    id?: string (UUID),
+    link?: string (/^[a-z0-9]{6,16}$/),
+    nickname?: string (/^.{3,20}$/),
+    email?: string,
+    profileImage?: string,
+    description?: string,
+    googleUid?: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid?: string (/^kakao:[0-9]+$/)
+  }
+}
+```
+
+error:
+- 400
+	- Invalid user information
+  - Duplicated userCondition
+  - Lack of user information
+- 401
+	- Unauthorized user
+
+### GET `/users/id/:id`
+request:
+- params
+  - id: string (UUID)
+- header
+	- authorization?: string (Bearer + JWT)
+
+response:
+
+```typescript
+{
+  status: 'success',
+  (JWT에 의한 유저 정보가 요청하는 유저 정보와 같다면 소셜 정보와 같이 응답)
+  data: {
+    id: string (UUID),
+    link: string (/^[a-z0-9]{6,16}$/),
+    nickname: string (/^.{3,20}$/),
+    email: string,
+    profileImage: string,
+    description: string,
+    googleUid?: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid?: string (/^kakao:[0-9]+$/)
+  }
+}
+```
+
+
+### PATCH `/users/link/:link`
+request:
+- params
+  - link: string (/^[a-z0-9]{6,16}$/)
+- body
+  - link?: string (/^[a-z0-9]{6,16}$/)
+  - nickname?: string (/^.{3,20}$/)
+  - email?: string
+  - profileImage?: string
+  - description?: string
+- header
+	- authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+  status: 'success',
+  (변경된 요소 + id, link, googleUid, kakaoUid 응답)
+  data: {
+    id?: string (UUID),
+    link?: string (/^[a-z0-9]{6,16}$/),
+    nickname?: string (/^.{3,20}$/),
+    email?: string,
+    profileImage?: string,
+    description?: string,
+    googleUid?: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid?: string (/^kakao:[0-9]+$/)
+  }
+}
+```
+
+error:
+- 400
+	- Invalid user information
+  - Duplicated userCondition
+  - Lack of user information
+- 401
+	- Unauthorized user
+
+### GET `/users/link/:link`
+request:
+- params
+  - link: string (/^[a-z0-9]{6,16}$/)
+- header
+	- authorization?: string (Bearer + JWT)
+
+response:
+
+```typescript
+{
+  status: 'success',
+  (JWT에 의한 유저 정보가 요청하는 유저 정보와 같다면 소셜 정보와 같이 응답)
+  data: {
+    id: string (UUID),
+    link: string (/^[a-z0-9]{6,16}$/),
+    nickname: string (/^.{3,20}$/),
+    email: string,
+    profileImage: string,
+    description: string,
+    googleUid?: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid?: string (/^kakao:[0-9]+$/)
+  }
+}
+```
+
+
+### PATCH `/users/googleUid/:googleUid`
+request:
+- params
+  - googleUid: string (/^[a-zA-Z0-9]+$/)
+- body
+  - link?: string (/^[a-z0-9]{6,16}$/)
+  - nickname?: string (/^.{3,20}$/)
+  - email?: string
+  - profileImage?: string
+  - description?: string
+- header
+	- authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+  status: 'success',
+  (변경된 요소 + id, link, googleUid, kakaoUid 응답)
+  data: {
+    id?: string (UUID),
+    link?: string (/^[a-z0-9]{6,16}$/),
+    nickname?: string (/^.{3,20}$/),
+    email?: string,
+    profileImage?: string,
+    description?: string,
+    googleUid?: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid?: string (/^kakao:[0-9]+$/)
+  }
+}
+```
+
+error:
+- 400
+	- Invalid user information
+  - Duplicated userCondition
+  - Lack of user information
+- 401
+	- Unauthorized user
+
+### GET `/users/googleUid/:googleUid`
+request:
+- params
+  - googleUid: string (/^[a-zA-Z0-9]+$/)
+- header
+	- authorization?: string (Bearer + JWT)
+
+response:
+
+```typescript
+{
+  status: 'success',
+  (JWT에 의한 유저 정보가 요청하는 유저 정보와 같다면 소셜 정보와 같이 응답)
+  data: {
+    id: string (UUID),
+    link: string (/^[a-z0-9]{6,16}$/),
+    nickname: string (/^.{3,20}$/),
+    email: string,
+    profileImage: string,
+    description: string,
+    googleUid?: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid?: string (/^kakao:[0-9]+$/)
+  }
+}
+```
+
+
+### PATCH `/users/kakaoUid/:kakaoUid`
+request:
+- params
+  - kakaoUid: string (/^kakao:[0-9]+$/)
+- body
+  - link?: string (/^[a-z0-9]{6,16}$/)
+  - nickname?: string (/^.{3,20}$/)
+  - email?: string
+  - profileImage?: string
+  - description?: string
+- header
+	- authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+  status: 'success',
+  (변경된 요소 + id, link, googleUid, kakaoUid 응답)
+  data: {
+    id?: string (UUID),
+    link?: string (/^[a-z0-9]{6,16}$/),
+    nickname?: string (/^.{3,20}$/),
+    email?: string,
+    profileImage?: string,
+    description?: string,
+    googleUid?: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid?: string (/^kakao:[0-9]+$/)
+  }
+}
+```
+
+error:
+- 400
+	- Invalid user information
+  - Duplicated userCondition
+  - Lack of user information
+- 401
+	- Unauthorized user
+
+### GET `/users/kakaoUid/:kakaoUid`
+request:
+- params
+  - kakaoUid: string (/^kakao:[0-9]+$/)
+- header
+	- authorization?: string (Bearer + JWT)
+
+response:
+
+```typescript
+{
+  status: 'success',
+  (JWT에 의한 유저 정보가 요청하는 유저 정보와 같다면 소셜 정보와 같이 응답)
+  data: {
+    id: string (UUID),
+    link: string (/^[a-z0-9]{6,16}$/),
+    nickname: string (/^.{3,20}$/),
+    email: string,
+    profileImage: string,
+    description: string,
+    googleUid?: string (/^[a-zA-Z0-9]+$/),
+    kakaoUid?: string (/^kakao:[0-9]+$/)
+  }
+}
+```
