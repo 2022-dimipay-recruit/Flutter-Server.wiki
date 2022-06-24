@@ -108,8 +108,8 @@ error:
 
 ### POST `/auth/token`
 request:
-- header
-    - authorization: string (Bearer + JWT)
+- body
+    - refreshToken: string (Bearer + JWT)
 
 response:
 ```typescript
