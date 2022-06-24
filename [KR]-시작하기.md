@@ -95,7 +95,8 @@ response :
     data: {
         type: 'Bearer',
         refreshToken: string (JWT),
-        accessToken: string (JWT, 7일 후 만기)
+        accessToken: string (JWT, 7일 후 만기),
+        userId: string (UUID)
     }
 }
 ```
@@ -116,7 +117,8 @@ response:
     status: 'success',
     data: {
         type: 'Bearer',
-        accessToken: string (JWT, 7일 후 만기)
+        accessToken: string (JWT, 7일 후 만기),
+        userId: string (UUID)
     }
 }
 ```
