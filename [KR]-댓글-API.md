@@ -5,6 +5,7 @@ request:
 - body
     - postId (댓글을 달 질문 ID)
     - content (댓글 내용)
+    - isAnony (익명 댓글인지 아닌지)
 - header
     - authorization: string (Bearer + JWT)
 
@@ -20,6 +21,7 @@ response:
       updatedAt: DateTime,
       authorId: string,
       postId: string,
+      isAnony: boolean (익명 답변인지),
       author: { 
         id: string (UUID),
         link: string (/^[a-z0-9]{6,16}$/),
