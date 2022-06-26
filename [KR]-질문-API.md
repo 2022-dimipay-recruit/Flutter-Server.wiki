@@ -64,7 +64,8 @@ response:
       profileImage: string,
       description: string,
     },
-    loveCount: number (좋아요 수)
+    loveCount: number (좋아요 수),
+    answerCount: number (답변 수)
   }[]
 }
 ```
@@ -144,7 +145,8 @@ response:
       profileImage: string,
       description: string,
     },
-    loveCount: number (좋아요 수)
+    loveCount: number (좋아요 수),
+    answerCount: number (답변 수)
   }[]
 }
 ```
@@ -227,7 +229,8 @@ response:
       profileImage: string,
       description: string,
     },
-    loveCount: number (좋아요 수)
+    loveCount: number (좋아요 수),
+    answerCount: number (답변 수)
   }[]
 }
 ```
