@@ -351,3 +351,26 @@ error:
 	- Invalid authorization token
   - Invalid authorization header type
 ---
+
+### POST `/posts/:id/deny`
+request:
+- params
+    - id: (UUID, 글(질문))
+- header
+    - authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+  status: 'success',
+  data: {
+    id: string (UUID)
+  }
+}
+```
+
+error:
+- 400
+	- Invalid authorization token
+  - Invalid authorization header type
+---
