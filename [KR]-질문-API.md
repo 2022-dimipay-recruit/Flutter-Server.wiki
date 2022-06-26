@@ -53,6 +53,7 @@ response:
     isAnnony: boolean (익명인지 여부),
     isCommunity: boolean (커뮤니티 질문인지 여부, 커뮤니티이므로 언제나 true),
     imageLink: string (없을 경우 빈 값),
+    denied: boolean (답변이 거절되었는지),
     reveiverId: string | null (수신인, 커뮤니티이므로 언제나 null),
     authorId: string (UUID, 작성인),
     author: {
@@ -124,6 +125,7 @@ response:
     isAnnony: boolean (익명인지 여부),
     isCommunity: boolean (커뮤니티 질문인지 여부, 개인이므로 언제나 false),
     imageLink: string (없을 경우 빈 값),
+    denied: boolean (답변이 거절되었는지),
     reveiverId: string | null (수신인, 개인이므로 언제나 string),
     reveiver: {
       id: string (UUID),
@@ -204,6 +206,8 @@ response:
     updatedAt: string (ISO 8601 time),
     isAnnony: boolean (익명인지 여부),
     isCommunity: boolean (커뮤니티 질문인지 여부),
+    imageLink: string (없을 경우 빈 값),
+    denied: boolean (답변이 거절되었는지),
     reveiverId: string | null (수신인, 커뮤니티 질문인지 여부에 따라 결정),
     (수신인, 커뮤니티 질문인지 여부에 따라 결정)
     reveiver?: {
