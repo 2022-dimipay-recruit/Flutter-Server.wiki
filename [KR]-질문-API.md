@@ -359,6 +359,31 @@ error:
   - Invalid authorization header type
 ---
 
+### POST `/posts/:id/report`
+request:
+- params
+    - id: (UUID, 글(질문))
+- body
+    - reason: 신고 이유 (자유로운 string)
+- header
+    - authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+  status: 'success',
+  data: {
+    id: string (UUID, 신고한 글의 UUID)
+  }
+}
+```
+
+error:
+- 400
+	- Invalid authorization token
+  - Invalid authorization header type
+---
+
 ### POST `/posts/:id/deny`
 request:
 - params
