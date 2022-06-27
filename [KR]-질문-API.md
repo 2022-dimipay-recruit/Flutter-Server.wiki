@@ -406,3 +406,60 @@ error:
 	- Invalid authorization token
   - Invalid authorization header type
 ---
+
+### GET `/users/:id/loves`
+request:
+- params
+    - id: string, 유저 UUID
+- header
+    - authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+  status: 'success',
+  data: {
+    id: string (UUID),
+    title: string (/^.{1,50}$/),
+    createdAt: string (ISO 8601 time),
+    updatedAt: string (ISO 8601 time),
+    isAnnony: boolean (익명인지 여부),
+    isCommunity: boolean (커뮤니티 질문인지 여부, 커뮤니티이므로 언제나 true),
+    imageLink: string (없을 경우 빈 값),
+    denied: boolean (답변이 거절되었는지),
+    reveiverId: string | null (수신인, 커뮤니티이므로 언제나 null),
+    authorId: string (UUID, 작성인),
+    loveCount: number (좋아요 수),
+    answerCount: number (답변 수)
+  }[]
+}
+```
+---
+### GET `/users/:id/bookmarks`
+request:
+- params
+    - id: string, 유저 UUID
+- header
+    - authorization: string (Bearer + JWT)
+
+response:
+```typescript
+{
+  status: 'success',
+  data: {
+    id: string (UUID),
+    title: string (/^.{1,50}$/),
+    createdAt: string (ISO 8601 time),
+    updatedAt: string (ISO 8601 time),
+    isAnnony: boolean (익명인지 여부),
+    isCommunity: boolean (커뮤니티 질문인지 여부, 커뮤니티이므로 언제나 true),
+    imageLink: string (없을 경우 빈 값),
+    denied: boolean (답변이 거절되었는지),
+    reveiverId: string | null (수신인, 커뮤니티이므로 언제나 null),
+    authorId: string (UUID, 작성인),
+    loveCount: number (좋아요 수),
+    answerCount: number (답변 수)
+  }[]
+}
+```
+---
