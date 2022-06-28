@@ -15,6 +15,7 @@ response:
   status: 'success',
   data: {
     follows: {
+      id: string (팔로우 정보 ID, 삭제에 사용합니다),
       followerId: string (팔로우한 사람의 ID),
       followingId: string (팔로우받은 사람의 ID),
       follower(팔로우한 사람): { 
@@ -43,14 +44,14 @@ error:
   - Invalid authorization token
   - Invalid authorization header type
 ---
-### DELETE `/follows/:id/follow`
+### DELETE `/follows/:id`
 request:
 - params
-    - id: (언팔로우를 할 유저의 UUID)
+    - id: (팔로우를 삭제할 정보의 UUID)
 - header
     - authorization: string (Bearer + JWT)
 
-부연 : 현재 유저의 UUID는 서버에서 알아서 갖고오기에, 파라미터로 팔로우할 유저의 UUID를 넘겨주면 현재 유저가 해당 UUID의 유저를 언팔로우 한 것으로 처리합니다.
+부연 : 팔로우 정보 ID를 넘겨주면 해당 팔로우를 삭제하여, 연결을 끊습니다.
 
 response:
 ```typescript
